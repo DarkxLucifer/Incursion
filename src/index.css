@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #fafafa;
+  --color-surface: #fdfef8;
+  --color-surface-muted: #f0f0f0;
+  --color-border-soft: #e2e2e0;
+  --color-border-strong: #c0c0c0;
+  --color-muted: #6e6e6e;
+  --color-muted-light: #909090;
+  --color-ink: #171717;
+  --color-ink-strong: #000000;
+  --color-vermilion: #ff4000;
+  --color-slate-blue: #60a8c0;
+  --font-display: "Bricolage Grotesque", "Geist", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #fafafa;
+    color: #171717;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    color: #000000;
+  }
+
+  h1 {
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    font-weight: 500;
+  }
+
+  h2 {
+    letter-spacing: -0.032em;
+    line-height: 1.12;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+  }
+}
+
+/* Measured humbleops-style quiet surfaces & buttons */
+.hp-card {
+  background-color: #fdfef8;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.hp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 200px;
+  background-color: #000000;
+  color: #fafafa;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: opacity 150ms ease, background-color 150ms ease;
+  cursor: pointer;
+}
+
+.hp-btn-primary:hover {
+  background-color: #242424;
+}
+
+.hp-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.hp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 200px;
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+}
+
+.hp-btn-secondary:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.hp-eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6e6e6e;
+  font-weight: 500;
+}
+
+/* Single calm fade-in (350ms ease-out, respects prefers-reduced-motion) */
+@keyframes calm-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-calm {
+  animation: calm-enter 350ms ease-out both;
+}
+
+/* Pure-code ambient loop for hero visual */
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 0.9;
+  }
+}
+
+@keyframes drift-bar {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-calm,
+  .motion-ambient {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Vertical editorial side rails seen in humbleops hero */
+.rail-frame {
+  border-left: 1px solid rgba(0, 0, 0, 0.12);
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+}
