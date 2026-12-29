@@ -2,6 +2,12 @@
 
 Verified, privacy-first skill records built from real work. Built for **GDG DIT × Incursion 2027 (RP-4: Rogue Protocol — Proof of Work)**.
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://skillproof-site.vercel.app (proxies `/api/*` to the persistent Modal backend)
+- **Backend API (Modal):** https://yashrajghadage9898--skillproof-web.us-east.modal.run/api/health
+- **Repository:** https://github.com/DarkxLucifer/Incursion
+
 ## Repository Layout
 
 - `skillproof-site/` — Active React 19 + TypeScript + Vite + Tailwind CSS + GSAP + Framer Motion web app (`/` landing page and `/verify` workspace).

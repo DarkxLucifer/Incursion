@@ -31,6 +31,10 @@ backend/.env
 backend/.env.*
 !backend/.env.example
 
+# Deployment / local tooling
+.vercel/
+skillproof-site/.vercel/
+
 # Python & local runtime data
 .venv/
 __pycache__/
